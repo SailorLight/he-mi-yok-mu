@@ -1,0 +1,12 @@
+{
+  "name": "he-mi-yok-mu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Romantik soru akisi ve kacan Yok butonu.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

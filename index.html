@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>He mi Yok mu?</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="adminView" class="view">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Ozel istek paneli</p>
+            <h1>Soru akisini hazirla, linkini gonder.</h1>
+          </div>
+          <button id="clearAll" class="icon-button" title="Tum istekleri temizle" aria-label="Tum istekleri temizle">
+            <span aria-hidden="true">x</span>
+          </button>
+        </div>
+
+        <form id="requestForm" class="composer">
+          <label for="requestText">Ekstra soru</label>
+          <textarea id="requestText" maxlength="220" placeholder="Istersen hazir sorulara bir soru daha ekle."></textarea>
+
+          <div class="preset-panel">
+            <p>Hazir sorular</p>
+            <div id="presetQuestions" class="preset-grid"></div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label for="senderName">Gonderen</label>
+              <input id="senderName" maxlength="40" placeholder="Ben">
+            </div>
+            <div>
+              <label for="receiverName">Kime</label>
+              <input id="receiverName" maxlength="40" placeholder="Sevgilim">
+            </div>
+          </div>
+
+          <button class="primary" type="submit">Soru akisi linki olustur</button>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <h2>Olusturulan akis linki</h2>
+          <div id="emptyLink" class="empty-state">Henüz link yok.</div>
+          <div id="linkBox" class="link-box hidden">
+            <input id="shareLink" readonly>
+            <button id="copyLink" class="secondary" type="button">Kopyala</button>
+          </div>
+        </section>
+
+        <section class="requests-list">
+          <h2>Gelen cevaplar</h2>
+          <div id="requestsList"></div>
+        </section>
+      </section>
+
+      <section id="replyView" class="view reply-view hidden">
+        <div class="reply-card">
+          <p id="replyEyebrow" class="eyebrow">Sana bir istek var</p>
+          <h1 id="replyTitle"></h1>
+          <p id="replyMeta" class="reply-meta"></p>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <div class="reply-actions">
+            <button id="acceptBtn" class="accept" type="button">He</button>
+            <button id="declineBtn" class="decline dodge-button" type="button">Yok</button>
+          </div>
+          <p id="replyStatus" class="reply-status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
